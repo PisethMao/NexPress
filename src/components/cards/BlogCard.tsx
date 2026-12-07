@@ -1,12 +1,21 @@
-/* eslint-disable @next/next/no-img-element */
 import { PostType } from "@/types/postType";
+import { latestPosts } from "@/Data/latestPostData";
 
-// This is a Server Component by default
 const BlogCard = async () => {
-  // Fetching data on the server side
-  const ENDPOINT = process.env.NEXT_PUBLIC_BASE_URL;
-  const response = await fetch(`${ENDPOINT}posts`);
-  const data: PostType[] = await response.json();
+
+  const data: PostType[] = latestPosts.map((post) => ({
+    id: post.id,
+    slug: `post-${post.id}`,
+    url: "/blogs",
+    title: post.title,
+    content: post.description,
+    image: post.image,
+    thumbnail: post.image,
+    status: "published",
+    category: post.category,
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+  }));
 
   return (
     <main className="min-h-screen py-16 px-4">
